@@ -58,5 +58,5 @@ Display a progress bar or percentage of completed tasks to visualize productivit
 - 🔍 Search Tasks
 Include a search bar to quickly find tasks by name or keyword.
 
-🌈 Set Light or Dark Mode
+- 🌈 Set Light or Dark Mode
 Allow users to switch between light and dark modes.
