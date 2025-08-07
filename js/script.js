@@ -1,43 +1,40 @@
-console.log("Script loaded successfully");
-
 let tasks = [];
 let filterType = "all";
 
-
+// Add task function
 function addTask(){
     const taskInput = document.getElementById("task-input");
-    const taskDate = document.getElementById("task-date");
+    const taskDate = document.getElementById("task-due-date");
     const container = document.getElementById("output-container");
     const textMessage = document.getElementById("text-message-box");
 
-    console.log("Task Input: ", taskInput.value.trim());
-    console.log("Task Date: ", taskDate.value);
-
-    // Validate input
+    // Validate input, show warning if there are no taskInput or taskDate, also if characters' length is more than 32, else input task
     if(taskInput.value.trim() === "" || taskDate.value === ""){
         textMessage.innerHTML = `
-        <span class="material-symbols-outlined">warning</span> Please fill in both task and date fields.
+        <span class="material-symbols-outlined">warning</span> Please fill in both task and due date fields.
         `;
         container.classList.remove("hidden");
 
         // Trigger reflow to allow transition to apply
         void container.offsetWidth;
 
-        // Tambahkan kelas untuk transisi masuk
+        // Add class for in transition (fade-in and scale-up)
         container.classList.add("opacity-100", "scale-100");
         container.classList.remove("opacity-0", "scale-95");
 
-        // Setelah 5 detik, mulai transisi keluar
+        // After 5 seconds, start out transition (fade-out and scale-down)
         setTimeout(() => {
             container.classList.remove("opacity-100", "scale-100");
             container.classList.add("opacity-0", "scale-95");
 
-            // Tunggu hingga transisi selesai, lalu sembunyikan elemen
+            // Wait for the transition complete, the hide the element
             setTimeout(() => {
             container.classList.add("hidden");
-            }, 500); // 500ms sesuai duration transisi
+            }, 500); // 500ms transition duration
         }, 5000);
-    }else if(taskInput.value.trim().length > 32){
+    }
+    // Limit task characters 
+    else if(taskInput.value.trim().length > 32){
         textMessage.innerHTML = `
         <span class="material-symbols-outlined">warning</span> Task input character limit is 32.
         `;
@@ -46,40 +43,42 @@ function addTask(){
         // Trigger reflow to allow transition to apply
         void container.offsetWidth;
 
-        // Tambahkan kelas untuk transisi masuk
+        // Add class for in transition (fade-in and scale-up)
         container.classList.add("opacity-100", "scale-100");
         container.classList.remove("opacity-0", "scale-95");
 
-        // Setelah 5 detik, mulai transisi keluar
+        // After 5 seconds, start out transition (fade-out and scale-down)
         setTimeout(() => {
             container.classList.remove("opacity-100", "scale-100");
             container.classList.add("opacity-0", "scale-95");
 
-            // Tunggu hingga transisi selesai, lalu sembunyikan elemen
+            // Wait for the transition complete, the hide the element
             setTimeout(() => {
             container.classList.add("hidden");
-            }, 500); // 500ms sesuai duration transisi
+            }, 500); // 500ms transition duration
         }, 5000);
-    }else{
+    }
+    // Meet validation requirements, then input task to tasks list
+    else{
         tasks.push({
             taskInput: taskInput.value.trim(),
             taskDate: taskDate.value,
             completed: false
         })
-        console.log("Task added: ", tasks);
         document.getElementById("task-input").value = "";
-        document.getElementById("task-date").value = "";
+        document.getElementById("task-due-date").value = "";
         renderTasks();
     }
 }
 
+// Delete all tasks function
 function deleteAllTasks(){
     const deleteAllModal = document.getElementById("confirmDeleteModal");
     const container = document.getElementById("output-container");
     const textMessage = document.getElementById("text-message-box");
 
+    // If there are no tasks available, show a warning message for 5 seconds with fade-in and fade-out animation
     if(tasks.length === 0){
-        console.log("gak ono task cok");
         textMessage.innerHTML = `
         <span class="material-symbols-outlined">warning</span> There is no task available.
         `;
@@ -88,21 +87,23 @@ function deleteAllTasks(){
         // Trigger reflow to allow transition to apply
         void container.offsetWidth;
 
-        // Tambahkan kelas untuk transisi masuk
+        // Add class for in transition (fade-in and scale-up)
         container.classList.add("opacity-100", "scale-100");
         container.classList.remove("opacity-0", "scale-95");
 
-        // Setelah 5 detik, mulai transisi keluar
+        // After 5 seconds, start out transition (fade-out and scale-down)
         setTimeout(() => {
             container.classList.remove("opacity-100", "scale-100");
             container.classList.add("opacity-0", "scale-95");
 
-            // Tunggu hingga transisi selesai, lalu sembunyikan elemen
+            // Wait for the transition complete, the hide the element
             setTimeout(() => {
             container.classList.add("hidden");
-            }, 500); // 500ms sesuai duration transisi
+            }, 500); // 500ms transition duration
         }, 5000);
-    } else {
+    } 
+    // show confirm delete all modal 
+    else {
         deleteAllModal.classList.remove("hidden");
         deleteAllModal.innerHTML = `
             <div class="bg-white rounded-xl shadow-xl p-6 w-[90%] max-w-md text-center">
@@ -119,24 +120,21 @@ function deleteAllTasks(){
                 </div>
             </div>`;
         
-
+        // confirmed yes delete all
         document.getElementById("confirm-delete-all-yes").onclick = function(){
             tasks = [];
-            console.log("All tasks deleted.");
             renderTasks();
             deleteAllModal.classList.add("hidden");
         }
 
+        // confirmed no delete all
         document.getElementById("confirm-delete-all-no").onclick = function(){
             deleteAllModal.classList.add("hidden");
         }    
     }
-
-    
-
-    
 }
 
+// Delete task at a specific index
 function deleteTask(index){
     const deleteModal = document.getElementById("confirmDeleteModal")
     deleteModal.classList.remove("hidden");
@@ -154,41 +152,44 @@ function deleteTask(index){
                 </button>
             </div>
         </div>`;
+
+    // confirmed yes delete
     document.getElementById("confirm-delete-yes").onclick = function(){
         tasks.splice(index, 1);
-        console.log("Task deleted at index: ", index);
         renderTasks();
         deleteModal.classList.add("hidden");
     }
 
+    // confirmed no delete
     document.getElementById("confirm-delete-no").onclick = function(){
         deleteModal.classList.add("hidden");
     }
-    
 }
 
+// mark the task as completed and render task
 function completeTask(index){
     tasks[index].completed = true;
-    console.log("Task completed at index: ", index);
     renderTasks();
 }
 
+// mark the task as pending and render task
 function pendingTask(index){
     tasks[index].completed = false;
-    console.log("Task pending at index: ", index);
     renderTasks();
 }
 
+// filtering task by the type of the status and render task
 function filterTask(type){
     filterType = type;
-    console.log("Filter type: ", type);
     renderTasks();
 }
 
+// render the task
 function renderTasks(){
     const taskList = document.getElementById("task-list");
     taskList.innerHTML = ""; // Clear previous tasks
 
+    // filter task by the type
     let filteredTasks = tasks;
     if(filterType === "pending"){
         filteredTasks = tasks.filter(task => !task.completed);
@@ -196,6 +197,7 @@ function renderTasks(){
         filteredTasks = tasks.filter(task => task.completed);
     }
 
+    // show all items in the filtered task
     filteredTasks.forEach((task, index) => {
         const realIndex = tasks.indexOf(task);
 
@@ -215,6 +217,7 @@ function renderTasks(){
             </tr>`;
     })
 
+    // If the length of filteredtask is 0, then it displays each information based on its type that the task does not exist.
     if(filteredTasks.length === 0){
         if(filterType === "pending"){
             taskList.innerHTML += `
@@ -233,22 +236,9 @@ function renderTasks(){
             </tr>`;
         }
     }
-
-    // if(tasks.length === 0){
-    //     taskList.innerHTML += `
-    //     <tr>
-    //         <td colspan="4" class="p-2 text-center text-white text-1xl">No task available</td>
-    //     </tr>`;
-    // }
 }
 
-// function filterDropdown(){
-//     const dropdownWrapper = document.getElementById("dropdownWrapper");
-//     const dropdownMenu = document.getElementById("filterDropdownMenu");
-
-
-// }
-
+// show dropdown filter menu by hovering it
 document.addEventListener("DOMContentLoaded", () => {
   const dropdownWrapper = document.getElementById("dropdownWrapper");
   const dropdownMenu = document.getElementById("filterDropdownMenu");

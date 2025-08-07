@@ -19,18 +19,17 @@
                 <input type="text" id="task-input" class="w-full p-2 rounded-lg bg-gray-200 text-gray-800" placeholder="Enter a new task" required>
             </div>
             <div class="flex-1 flex flex-col gap-1">
-                <label for="task-date" class="text-cyan-300 font-bold
-                ">Date:</label>
-                <input type="date" id="task-date" class="w-full p-2 rounded-lg bg-gray-200 text-gray-800" required>
+                <label for="task-due-date" class="text-cyan-300 font-bold
+                ">Due Date:</label>
+                <input type="date" id="task-due-date" class="w-full p-2 rounded-lg bg-gray-200 text-gray-800" required>
             </div>
             <div class="flex flex-col gap-1">
-                <!-- <label class="invisible"></label> -->
-                <button type="button" class="flex w-full p-2 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white gap-1" onclick="addTask()"><span class="material-symbols-outlined">add_task</span>Add Task</button>
+                <button type="button" class="flex w-full p-2 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white gap-1" onclick="addTask()" title="Add Task"><span class="material-symbols-outlined">add_task</span>Add Task</button>
             </div>
         </form>
         <section id="output-container" class="p-4 opacity-0 scale-95 transition duration-500 ease-in-out hidden">
             <div id="message-box" class="bg-yellow-500 p-2 rounded text-center text-white font-semibold text-shadow-lg">
-                <h1 id="text-message-box" class="inline-flex items-center justify-center gap-1"><span class="material-symbols-outlined">warning</span> Please fill in both task and date fields.
+                <h1 id="text-message-box" class="inline-flex items-center justify-center gap-1"><span class="material-symbols-outlined">warning</span> Please fill in both task and due date fields.
                 </h1>
             </div>
         </section>
@@ -45,8 +44,7 @@
                             <span class="material-symbols-outlined">arrow_drop_down</span>
                         </button>
                     </div>
-                    <!-- Dropdown menu -->
-                    <div class="absolute z-10 mt-2 w-40 origin-top-left bg-white divide-y divide-gray-100 rounded-md shadow-lg focus:outline-none hidden group-hover:block" id="filterDropdownMenu">
+                    <div class="absolute z-10 mt-2 w-40 origin-top-left bg-white divide-y divide-gray-100 rounded-md shadow-lg focus:outline-none hidden group-hover:block" id="filterDropdownMenu" title="Filter Task">
                         <div class="py-1">
                             <button onclick="filterTask('all')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-200">All Tasks</button>
                             <button onclick="filterTask('pending')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-200">Pending</button>
@@ -54,7 +52,7 @@
                         </div>
                     </div>
                 </div>
-                <button type="button" class="bg-red-600 hover:bg-red-500 text-white p-2 rounded-lg flex items-center" onclick="deleteAllTasks()"><span class="material-symbols-outlined">delete</span>Delete All</button>
+                <button type="button" class="bg-red-600 hover:bg-red-500 text-white p-2 rounded-lg flex items-center" onclick="deleteAllTasks()" title="Delete All"><span class="material-symbols-outlined">delete</span>Delete All</button>
             </div>
             <header>
                 <h2 class="text-xl font-bold text-cyan-300 text-center mb-4">Tasks List</h2>
@@ -78,24 +76,13 @@
                 </table>
             </div>
         </section>
-
+        <footer class="mt-4 mb-4">
+            <p class="text-center text-sm text-gray-100">Made with 🩷 by Denny Cahyo Widyatmoko</p>
+        </footer>
         
     </main>
 
     <div id="confirmDeleteModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
-        <!-- <div class="bg-white rounded-xl shadow-xl p-6 w-[90%] max-w-md text-center">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">
-                Are you sure you want to delete all tasks?
-            </h2>
-            <div class="flex justify-center gap-4 mt-6">
-                <button id="confirm-delete-all-no" class="px-4 py-2 rounded-md bg-gray-200 text-gray-800 hover:bg-gray-300 transition">
-                    Cancel
-                </button>
-                <button id="confirm-delete-all-yes" class="px-4 py-2 rounded-md bg-red-500 text-white hover:bg-red-600 transition">
-                    Delete All
-                </button>
-            </div>
-        </div> -->
     </div>
 
     
